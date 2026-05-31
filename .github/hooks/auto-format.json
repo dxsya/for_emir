@@ -1,0 +1,29 @@
+{
+  "name": "Auto Format After Code Changes",
+  "description": "Automatically runs Prettier formatting after creating or editing code files in the web/ directory",
+  "version": "1.0.0",
+  "trigger": {
+    "event": "PostToolUse",
+    "tools": [
+      "create_file",
+      "replace_string_in_file",
+      "multi_replace_string_in_file",
+      "edit_notebook_file"
+    ],
+    "condition": {
+      "filePattern": "web/**/*.{ts,tsx,js,jsx,vue,css,json,md}"
+    }
+  },
+  "action": {
+    "type": "command",
+    "command": "cd web && yarn run format",
+    "background": true,
+    "silent": true,
+    "timeout": 10000
+  },
+  "options": {
+    "debounce": 1000,
+    "skipOnError": true,
+    "notifyOnFailure": false
+  }
+}
